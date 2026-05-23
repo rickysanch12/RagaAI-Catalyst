@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=btop System Monitor
+Comment=System resource monitor
+Exec=bash -c 'btop'
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;
+StartupNotify=true

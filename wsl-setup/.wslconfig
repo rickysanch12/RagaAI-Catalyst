@@ -1,0 +1,25 @@
+# WSL2 configuration - copy this to C:\Users\<YourUser>\.wslconfig on Windows
+# Then restart WSL: wsl --shutdown
+
+[wsl2]
+# Memory limit (adjust to your RAM)
+memory=8GB
+
+# CPU cores (adjust to your CPU)
+processors=4
+
+# Swap space
+swap=2GB
+
+# Enable localhost forwarding (access WSL ports from Windows)
+localhostForwarding=true
+
+# Enable GUI apps (WSLg)
+guiApplications=true
+
+# Kernel boot options
+kernelCommandLine=
+
+# DNS
+[experimental]
+sparseVhd=true

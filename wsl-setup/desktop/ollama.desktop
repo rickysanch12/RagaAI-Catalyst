@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Ollama (Local LLMs)
+Comment=Run local LLMs — Llama3, Mistral, CodeLlama
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; echo Starting Ollama...; ollama serve &>/dev/null & sleep 1; ollama run llama3; exec bash'
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;ArtificialIntelligence;
+StartupNotify=true

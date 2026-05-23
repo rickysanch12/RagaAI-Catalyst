@@ -1,0 +1,70 @@
+[core]
+    editor = nvim
+    pager = delta
+    preloadindex = true
+    fscache = true
+    autocrlf = input
+
+[user]
+    # Set these: git config --global user.name "Your Name"
+    #            git config --global user.email "your@email.com"
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+[push]
+    default = current
+    autoSetupRemote = true
+
+[merge]
+    conflictstyle = diff3
+
+[diff]
+    colorMoved = default
+
+[delta]
+    navigate = true
+    light = false
+    side-by-side = true
+    line-numbers = true
+    syntax-theme = tokyonight
+    plus-style = "syntax #1a2a1a"
+    minus-style = "syntax #2a1a1a"
+
+[interactive]
+    diffFilter = delta --color-only
+
+[alias]
+    lg      = log --oneline --graph --decorate -20
+    lga     = log --oneline --graph --decorate --all
+    st      = status -sb
+    co      = checkout
+    br      = branch -vv
+    bra     = branch -a
+    unstage = reset HEAD --
+    last    = log -1 HEAD
+    undo    = reset HEAD~1 --mixed
+    wip     = "!git add -A && git commit -m 'WIP'"
+    aliases = config --get-regexp alias
+    clean-merged = "!git branch --merged | grep -v '\\*\\|main\\|master\\|dev' | xargs git branch -d"
+
+[color]
+    ui = auto
+
+[gc]
+    auto = 256
+
+[credential]
+    helper = store
+
+[url "git@github.com:"]
+    insteadOf = https://github.com/
+
+[rerere]
+    enabled = true
+
+[rebase]
+    autosquash = true

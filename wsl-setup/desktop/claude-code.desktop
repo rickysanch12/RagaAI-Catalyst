@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Claude Code
+Comment=Anthropic Claude Code CLI
+Exec=bash /usr/local/bin/launchers/launch-claude-code.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;ArtificialIntelligence;
+StartupNotify=true

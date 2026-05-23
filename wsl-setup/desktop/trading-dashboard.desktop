@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Trading Dashboard
+Comment=Streamlit algorithmic trading dashboard
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; [ -d ~/trading/trading-env ] && source ~/trading/trading-env/bin/activate 2>/dev/null; streamlit run ~/trading/dashboard/dashboard.py & sleep 3; xdg-open http://localhost:8501 2>/dev/null'
+Icon=utilities-system-monitor
+Terminal=false
+Categories=Finance;Development;
+StartupNotify=true

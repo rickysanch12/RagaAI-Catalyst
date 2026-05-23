@@ -1,0 +1,98 @@
+# =============================================================================
+# AI Research & Agent Stack
+# Install: pip install -r requirements-ai.txt
+# =============================================================================
+
+# ── Core LLM SDKs ────────────────────────────────────────────────────────────
+anthropic>=0.25.0            # Claude API
+openai>=1.14.0               # GPT-4 / Codex / Embeddings
+google-generativeai>=0.5.0   # Gemini
+mistralai>=0.4.0             # Mistral
+groq>=0.5.0                  # Groq (ultra-fast inference)
+cohere>=5.1.0                # Cohere
+
+# ── Agent Frameworks ─────────────────────────────────────────────────────────
+langchain>=0.1.12            # Core LangChain
+langchain-community>=0.0.28
+langchain-anthropic>=0.1.6
+langchain-openai>=0.1.3
+langchain-google-genai>=0.0.11
+langgraph>=0.0.37            # Graph-based agents
+crewai>=0.22.0               # Multi-agent crews
+autogen-agentchat>=0.2.25    # Microsoft AutoGen
+pydantic-ai>=0.0.15          # Type-safe agents (Pydantic team)
+
+# ── Vector Databases ─────────────────────────────────────────────────────────
+chromadb>=0.4.24             # Local vector DB
+faiss-cpu>=1.8.0             # Facebook FAISS
+qdrant-client>=1.8.0         # Qdrant cloud/local
+pinecone-client>=3.1.0       # Pinecone
+weaviate-client>=4.5.0       # Weaviate
+
+# ── Embeddings & Transformers ─────────────────────────────────────────────────
+sentence-transformers>=2.6.1 # Text embeddings
+transformers>=4.38.2         # HuggingFace Transformers
+tokenizers>=0.15.2
+datasets>=2.18.0
+accelerate>=0.28.0
+evaluate>=0.4.1
+huggingface-hub>=0.21.4
+optimum>=1.18.0              # Hardware optimization
+
+# ── ML Frameworks ────────────────────────────────────────────────────────────
+# torch>=2.2.0               # Install separately for CUDA/CPU
+# torchvision>=0.17.0
+# torchaudio>=2.2.0
+# tensorflow>=2.15.0         # Optional
+
+# ── RAG & Document Processing ─────────────────────────────────────────────────
+llama-index>=0.10.23         # LlamaIndex (formerly GPT Index)
+unstructured>=0.13.0         # Document parsing (PDF, DOCX, etc.)
+pypdf>=4.1.0                 # PDF processing
+python-docx>=1.1.0           # Word docs
+beautifulsoup4>=4.12.3       # HTML parsing
+playwright>=1.43.0           # Web scraping
+trafilatura>=1.8.0           # Web content extraction
+
+# ── Tools & Search ───────────────────────────────────────────────────────────
+duckduckgo-search>=5.3.1     # Web search
+serpapi>=0.1.5               # Google search via SerpAPI
+wikipedia>=1.4.0             # Wikipedia tool
+wolframalpha>=5.0.0          # Wolfram Alpha
+arxiv>=2.1.0                 # arXiv papers
+
+# ── Code Execution & Sandboxing ──────────────────────────────────────────────
+e2b>=0.17.0                  # E2B code sandboxes
+docker>=7.0.0                # Docker SDK
+
+# ── Data Science ─────────────────────────────────────────────────────────────
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.12.0
+matplotlib>=3.8.3
+seaborn>=0.13.2
+plotly>=5.19.0
+
+# ── Jupyter & Notebooks ──────────────────────────────────────────────────────
+jupyter>=1.0.0
+jupyterlab>=4.1.2
+ipywidgets>=8.1.2
+nbconvert>=7.16.2
+papermill>=2.5.0             # Parameterized notebooks
+
+# ── Observability & Tracing ──────────────────────────────────────────────────
+langsmith>=0.1.24            # LangChain tracing
+phoenix-evals>=3.4.0         # Arize Phoenix
+opentelemetry-api>=1.23.0
+ragaai-catalyst>=0.0.1       # RagaAI observability
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1
+pydantic>=2.6.1
+loguru>=0.7.2
+rich>=13.7.0
+typer>=0.9.0
+httpx>=0.27.0
+aiohttp>=3.9.3
+tenacity>=8.2.3              # Retry logic
+tiktoken>=0.6.0              # Token counting

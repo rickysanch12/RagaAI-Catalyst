@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Metasploit Framework
+Comment=Metasploit penetration testing framework
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; msfconsole'
+Icon=security-medium
+Terminal=false
+Categories=Security;
+StartupNotify=true

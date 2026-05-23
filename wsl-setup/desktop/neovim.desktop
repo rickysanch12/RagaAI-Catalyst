@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Neovim
+Comment=Neovim IDE with full LSP and plugins
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; nvim ~'
+Icon=accessories-text-editor
+Terminal=false
+Categories=Development;TextEditor;
+StartupNotify=true

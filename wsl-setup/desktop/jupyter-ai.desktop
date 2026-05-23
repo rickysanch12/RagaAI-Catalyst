@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jupyter AI Lab
+Comment=JupyterLab for AI research (port 8889)
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; [ -d ~/ai/research-env ] && source ~/ai/research-env/bin/activate; mkdir -p ~/ai/notebooks; jupyter lab --no-browser --port=8889 --notebook-dir=~/ai/notebooks & sleep 3; xdg-open http://localhost:8889 2>/dev/null'
+Icon=jupyter
+Terminal=false
+Categories=Development;ArtificialIntelligence;Education;
+StartupNotify=true

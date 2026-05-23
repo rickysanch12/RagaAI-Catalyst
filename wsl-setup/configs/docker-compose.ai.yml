@@ -1,0 +1,98 @@
+version: '3.8'
+
+# AI Research Stack
+# Usage: docker compose -f docker-compose.ai.yml up -d
+
+services:
+
+  # Ollama - local LLM server
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    # Uncomment for GPU support:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Open WebUI for Ollama (browser chat interface)
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: ai-webui
+    restart: unless-stopped
+    ports:
+      - "3001:8080"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      WEBUI_SECRET_KEY: change-me-in-production
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      - ollama
+
+  # ChromaDB - vector database for RAG
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: ai-chromadb
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/chroma/chroma
+
+  # Redis for agent state / caching
+  redis:
+    image: redis:7-alpine
+    container_name: ai-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - ai-redis-data:/data
+
+  # JupyterLab for AI research
+  jupyter:
+    image: jupyter/tensorflow-notebook:latest
+    container_name: ai-jupyter
+    restart: unless-stopped
+    ports:
+      - "8889:8888"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: "airesearch123"
+    volumes:
+      - ~/ai/notebooks:/home/jovyan/work
+      - ~/ai/models:/home/jovyan/models
+    command: start-notebook.sh --NotebookApp.token='airesearch123'
+
+  # LiteLLM proxy - unified API for all LLMs
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: ai-litellm
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    command: --model anthropic/claude-3-5-sonnet-20241022 --model gpt-4o --port 4000
+
+volumes:
+  ollama-models:
+  open-webui-data:
+  chroma-data:
+  ai-redis-data:
+
+networks:
+  default:
+    name: ai-network

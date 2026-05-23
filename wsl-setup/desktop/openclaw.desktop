@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=OpenClaw
+Comment=OpenClaw game engine
+Exec=bash /usr/local/bin/launchers/launch-openclaw.sh
+Icon=applications-games
+Terminal=false
+Categories=Game;
+StartupNotify=true

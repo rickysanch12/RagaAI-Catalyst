@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Blackbox AI
+Comment=Blackbox AI coding assistant
+Exec=bash /usr/local/bin/launchers/launch-blackbox.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;ArtificialIntelligence;
+StartupNotify=true

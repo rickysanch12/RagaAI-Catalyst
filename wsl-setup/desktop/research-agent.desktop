@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Research Agent
+Comment=Claude-powered research agent — web search, arXiv, code execution
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; source ~/.config/ai-keys.sh 2>/dev/null; read -rp "Research query: " Q; python ~/ai/research-agent.py "$Q"; exec bash'
+Icon=applications-science
+Terminal=false
+Categories=Development;ArtificialIntelligence;
+StartupNotify=true

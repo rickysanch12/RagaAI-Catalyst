@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Lazygit
+Comment=Terminal Git UI
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; lazygit'
+Icon=git
+Terminal=false
+Categories=Development;
+StartupNotify=true

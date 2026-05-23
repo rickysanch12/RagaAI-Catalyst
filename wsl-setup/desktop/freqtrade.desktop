@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Freqtrade Bot
+Comment=Freqtrade crypto trading bot (dry-run mode)
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; bash ~/trading/freqtrade/start-dry-run.sh; exec bash'
+Icon=utilities-terminal
+Terminal=false
+Categories=Finance;Development;
+StartupNotify=true
