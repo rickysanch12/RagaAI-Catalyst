@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Blackbox Lab
+Comment=Blackbox AI Lab - AI-powered online IDE and coding platform
+Exec=/usr/local/bin/launchers/launch-blackbox-lab.sh
+Icon=blackbox-ai
+Terminal=false
+Categories=Development;IDE;ArtificialIntelligence;WebApplication;
+Keywords=blackbox;lab;ai;ide;coding;online;
+StartupNotify=true

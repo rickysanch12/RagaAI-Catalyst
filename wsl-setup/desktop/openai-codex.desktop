@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=OpenAI Codex
+Comment=OpenAI Codex CLI - AI-powered coding agent
+Exec=/usr/local/bin/launchers/launch-codex.sh %f
+Icon=openai-codex
+Terminal=false
+Categories=Development;IDE;ArtificialIntelligence;
+Keywords=codex;openai;ai;coding;agent;cli;
+StartupNotify=true
+MimeType=text/plain;inode/directory;

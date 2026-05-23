@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Blackbox AI
+Comment=Blackbox AI - AI coding assistant and code search
+Exec=/usr/local/bin/launchers/launch-blackbox.sh %f
+Icon=blackbox-ai
+Terminal=false
+Categories=Development;IDE;ArtificialIntelligence;
+Keywords=blackbox;ai;coding;autocomplete;code;
+StartupNotify=true
+MimeType=text/plain;inode/directory;
