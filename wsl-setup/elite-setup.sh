@@ -74,7 +74,9 @@ check_prereqs() {
     if [[ "$EUID" -eq 0 ]]; then
         warn "Running as root — some user-specific tools may install system-wide"
     fi
-    if ! ping -c1 8.8.8.8 &>/dev/null 2>&1; then
+    # Use curl instead of ping (ICMP may be blocked in containers/some WSL configs)
+    if ! curl -fsSL --connect-timeout 5 https://debian.org &>/dev/null && \
+       ! curl -fsSL --connect-timeout 5 https://google.com &>/dev/null; then
         err "No internet connection. Fix DNS: sudo sh -c 'echo nameserver 8.8.8.8 > /etc/resolv.conf'"
         exit 1
     fi

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jupyter Trading Lab
+Comment=JupyterLab for trading research (port 8888)
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; [ -d ~/trading/trading-env ] && source ~/trading/trading-env/bin/activate; mkdir -p ~/trading/research; jupyter lab --no-browser --port=8888 --notebook-dir=~/trading/research & sleep 3; xdg-open http://localhost:8888 2>/dev/null'
+Icon=jupyter
+Terminal=false
+Categories=Finance;Development;Education;
+StartupNotify=true

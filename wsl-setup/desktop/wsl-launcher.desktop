@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=🚀 WSL App Launcher
+Comment=WSL Elite App Launcher — open any tool from one menu
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; wsl-launcher'
+Icon=launch
+Terminal=false
+Categories=Utility;Launcher;
+StartupNotify=true

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Coding Agent
+Comment=Claude coding agent — reads/writes files, runs tests
+Exec=bash -c 'source ~/.zshrc 2>/dev/null; source ~/.config/ai-keys.sh 2>/dev/null; read -rp "Coding task: " T; python ~/ai/coding-agent.py "$T"; exec bash'
+Icon=applications-development
+Terminal=false
+Categories=Development;ArtificialIntelligence;
+StartupNotify=true

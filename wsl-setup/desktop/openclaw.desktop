@@ -2,10 +2,9 @@
 Version=1.0
 Type=Application
 Name=OpenClaw
-Comment=OpenClaw - Open source Claw game engine
-Exec=/usr/local/bin/launchers/launch-openclaw.sh
-Icon=openclaw
+Comment=OpenClaw game engine
+Exec=bash /usr/local/bin/launchers/launch-openclaw.sh
+Icon=applications-games
 Terminal=false
-Categories=Game;ActionGame;
-Keywords=openclaw;claw;game;platformer;
+Categories=Game;
 StartupNotify=true

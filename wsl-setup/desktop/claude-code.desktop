@@ -2,11 +2,9 @@
 Version=1.0
 Type=Application
 Name=Claude Code
-Comment=Anthropic Claude Code CLI - AI-powered coding assistant
-Exec=/usr/local/bin/launchers/launch-claude-code.sh %f
-Icon=claude-code
+Comment=Anthropic Claude Code CLI
+Exec=bash /usr/local/bin/launchers/launch-claude-code.sh
+Icon=utilities-terminal
 Terminal=false
-Categories=Development;IDE;ArtificialIntelligence;
-Keywords=claude;ai;coding;anthropic;llm;terminal;
+Categories=Development;ArtificialIntelligence;
 StartupNotify=true
-MimeType=text/plain;inode/directory;
