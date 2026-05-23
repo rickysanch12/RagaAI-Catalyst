@@ -1,0 +1,127 @@
+version: '3.8'
+
+# Trading Infrastructure Stack
+# Usage: docker compose -f docker-compose.trading.yml up -d
+
+services:
+
+  # Time-series database for market data
+  influxdb:
+    image: influxdb:2.7
+    container_name: trading-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: tradingpass123
+      DOCKER_INFLUXDB_INIT_ORG: trading
+      DOCKER_INFLUXDB_INIT_BUCKET: market_data
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: my-super-secret-token
+
+  # Cache for live data / pub-sub signals
+  redis:
+    image: redis:7-alpine
+    container_name: trading-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass tradingredis123
+    volumes:
+      - redis-data:/data
+
+  # Primary database for trades, orders, accounts
+  postgres:
+    image: postgres:16-alpine
+    container_name: trading-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: trader
+      POSTGRES_PASSWORD: tradingpass123
+      POSTGRES_DB: trading
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Grafana dashboards for market data visualization
+  grafana:
+    image: grafana/grafana:latest
+    container_name: trading-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: grafana123
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - influxdb
+      - postgres
+
+  # JupyterLab for research notebooks
+  jupyter:
+    image: jupyter/scipy-notebook:latest
+    container_name: trading-jupyter
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: "trading123"
+    volumes:
+      - ~/trading/research:/home/jovyan/work
+      - ~/trading/data:/home/jovyan/data
+    command: start-notebook.sh --NotebookApp.token='trading123'
+
+  # Celery worker for async signal processing
+  celery-worker:
+    image: python:3.11-slim
+    container_name: trading-celery
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ~/trading:/app
+    command: >
+      bash -c "pip install celery redis -q &&
+               celery -A tasks worker --loglevel=info"
+    environment:
+      CELERY_BROKER_URL: redis://:tradingredis123@redis:6379/0
+    depends_on:
+      - redis
+
+  # Freqtrade bot (dry-run by default)
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: trading-freqtrade
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ~/trading/freqtrade/user_data:/freqtrade/user_data
+    command: >
+      trade
+      --config /freqtrade/user_data/config.json
+      --strategy SampleStrategy
+      --dry-run
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  influxdb-data:
+  influxdb-config:
+  redis-data:
+  postgres-data:
+  grafana-data:
+
+networks:
+  default:
+    name: trading-network
